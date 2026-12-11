@@ -1,0 +1,15 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "tradecraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+vibestrader-credential = ["tradecraft-ui-egui/vibestrader-credential"]
+
+[dependencies]
+tradecraft-ui-egui.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1.34"

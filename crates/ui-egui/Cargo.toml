@@ -1,0 +1,30 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "tradecraft-ui-egui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+vibestrader-credential = ["tradecraft-providers/vibestrader-credential", "tradecraft-engine/vibestrader-credential"]
+
+[dependencies]
+chrono.workspace = true
+chrono-tz.workspace = true
+iana-time-zone = "0.1"
+tradecraft-core.workspace = true
+tradecraft-engine.workspace = true
+tradecraft-providers.workspace = true
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit", "clipboard"] }
+egui = "0.37"
+egui-charts = { path = "../../vendor/egui-charts", default-features = false, features = ["widget", "timezones", "studies"] }
+egui-charts-terminal = { path = "../../vendor/egui-charts/terminal" }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+serde_json = "1"
+regex = "1"
+
+[target.'cfg(windows)'.dependencies]
+tray-icon = { version = "=0.26.1", default-features = false }
+
+[dev-dependencies]
+egui_kittest = { version = "0.37", features = ["wgpu"] }

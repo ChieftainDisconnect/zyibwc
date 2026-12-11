@@ -1,0 +1,18 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+//! Editable and serializable chart display settings.
+//!
+//! Use [`ChartSettingsState`] to read, modify or persist the settings exposed by
+//! the chart settings dialog without depending on application UI components.
+
+mod apply;
+pub use apply::ChartSettingsError;
+mod data;
+mod types;
+
+pub use data::{
+    AlertsSettings, ButtonsSettings, CandleColorConfig, ChartBasicStylesSettings,
+    ChartSettingsState, CrosshairSettings, GridLinesSettings, MarginsSettings, OrderFlowSettings,
+    ScalesAndLinesSettings, ScalesAppearanceSettings, StatusLineOptions, ThousandsSeparator,
+    TradingNotifications, TradingSettings, WatermarkSettings,
+};
+pub use types::{BackgroundType, ButtonVisibility, GridLinesMode, PrecisionMode, WatermarkMode};
